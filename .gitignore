@@ -1,0 +1,9 @@
+.taste-skill/
+assets/*
+!assets/avatar.png
+!assets/escuela-primaria-justo-sierra-en-pachuca-mexico.jpg
+!assets/plan-5o-p1.jpg
+!assets/plan-5o-p3.jpg
+!assets/plan-6o-p3.jpg
+!assets/plan-6o-p7.jpg
+!assets/semana.js
