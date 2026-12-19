@@ -1,5 +1,5 @@
-// Enlaces de Hotmart: reemplazar cuando existan los productos
-var CHECKOUT = '#checkout';
+// Enlaces de Hotmart
+var CHECKOUT = 'https://pay.hotmart.com/E109057511P?checkoutMode=10';
 var MUESTRA = 'https://hotmart.com/es/club/francinaldo-batista-da-silva-filho/products/9326351';
 document.querySelectorAll('[data-checkout]').forEach(function (a) { a.href = CHECKOUT; });
 document.querySelectorAll('[data-muestra]').forEach(function (a) { a.href = MUESTRA; });
