@@ -1,7 +1,25 @@
 // Enlaces de Hotmart
 var CHECKOUT = 'https://pay.hotmart.com/E109057511P?checkoutMode=10';
 var MUESTRA = 'https://hotmart.com/es/club/francinaldo-batista-da-silva-filho/products/9326351';
-document.querySelectorAll('[data-checkout]').forEach(function (a) { a.href = CHECKOUT; });
+// La etiqueta del anuncio (utm) viaja hasta el reporte de ventas de Hotmart
+(function () {
+  var q = location.search, utm = '';
+  if (/[?&]utm_/.test(q)) utm = q;
+  try {
+    if (utm) sessionStorage.setItem('utm', utm);
+    else utm = sessionStorage.getItem('utm') || '';
+  } catch (e) {}
+  var p = new URLSearchParams(utm), url = new URL(CHECKOUT), partes = [];
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+    var v = (p.get(k) || '').replace(/[^\w.-]/g, '_').slice(0, 60);
+    if (v) { url.searchParams.set(k, v); partes.push(v); }
+  });
+  if (partes.length) {
+    url.searchParams.set('src', partes[0]);
+    url.searchParams.set('sck', partes.join('-'));
+  }
+  document.querySelectorAll('[data-checkout]').forEach(function (a) { a.href = url.href; });
+})();
 document.querySelectorAll('[data-muestra]').forEach(function (a) { a.href = MUESTRA; });
 
 // La semana: grado + día
